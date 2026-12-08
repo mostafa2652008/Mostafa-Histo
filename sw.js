@@ -1,5 +1,5 @@
 const CACHE_NAME = 'histospot-static-v1.4';
-const CORE = ['./','./index.html','./data.js','./app.js','./manifest.webmanifest','./histospot-mark.svg','./assets/icon-192.png','./assets/icon-512.png'];
+const CORE = ['./','./index.html','./data.js','./app.js','./manifest.webmanifest','./histospot-mark.svg','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE_NAME);
