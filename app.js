@@ -1,17 +1,10 @@
 'use strict';
 
-const SAMPLE_GROUPS = [
- {id:'connective',title:'Connective tissue & cartilage',icon:'🧬',description:'النسيج الضام، الدهون، الغضاريف، والأوتار',ids:['v1','m1','m2','m3','m4','m5','m6','m7','v2','v3','v4','m8','m9']},
- {id:'boneMuscle',title:'Bone & muscle',icon:'🦴',description:'العظم الإسفنجي والمضغوط والأنسجة العضلية',ids:['m10','v5','v6','v7','v8']},
- {id:'epithelium',title:'Epithelium',icon:'🧱',description:'أنواع الظهارة والخلايا الكأسية',ids:['m11','m12','m13','m14','m15','m16','m17','m18','m19','m20','v9','v10']},
- {id:'glands',title:'Glands & skin',icon:'🔬',description:'الغدد المصلية والمخاطية والمختلطة والغدة اللبنية والجلد',ids:['m21','m22','m23','m24','m25','m26','m34','m35']},
- {id:'nervous',title:'Nervous tissue',icon:'🧠',description:'العقد العصبية، الحبل الشوكي، المخيخ والأعصاب',ids:['m27','m28','m29','m30','m31','m32','m33','m36']},
- {id:'blood',title:'Vessels & blood',icon:'🩸',description:'الشرايين والأوردة وخلايا الدم في الأنواع المختلفة',ids:['m37','m38','m39','m40','m41','m42','m43','m44','m45','m46','m47','m48','m49']}
-];
+const SAMPLE_GROUPS = [{"id":"connective","title":"Connective tissue & cartilage","icon":"🧬","description":"النسيج الضام، الدهون، الغضاريف، والأوتار","ids":["m1","m2","m3","m4","m5","m6","m7","m8","m9","m10","m11","m12","m13","s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11","s12","s13"]},{"id":"boneMuscle","title":"Bone & muscle","icon":"🦴","description":"العظم والأنسجة العضلية","ids":["m14","m15","m16","m17","m18","s14","s15","s16","s17","s18"]},{"id":"epithelium","title":"Epithelium","icon":"🧱","description":"أنواع الظهارة والخلايا الكأسية","ids":["m19","m20","m21","m22","m23","m24","m25","m26","m27","m28","s19","s20","s21","s22","s23","s24","s25","s26","s27","s28","x1","x2"]},{"id":"glands","title":"Glands & skin","icon":"🔬","description":"الغدد والجلد","ids":["m29","m30","m31","m32","m33","m34","s29","s30","s31","s32","s33","s34","m42","m43","s42","s43"]},{"id":"nervous","title":"Nervous tissue","icon":"🧠","description":"العقد العصبية والحبل الشوكي والمخيخ والأعصاب","ids":["m35","m36","m37","m38","m39","m40","m41","s35","s36","s37","s38","s39","s40","s41"]},{"id":"blood","title":"Vessels & blood","icon":"🩸","description":"الأوعية الدموية وخلايا الدم","ids":["m44","m45","m46","m47","m48","m49","m50","s44","s45","s46","s47","s48","s49","s50","x3","x4","x5","x6","x7","x8","x9"]},{"id":"cellComponents","title":"Cell components & ultrastructure","icon":"⚛️","description":"صور المونيتور الإلكترونية والتراكيب فائقة الدقة","ids":["e1","e2","e3","e4","e5","e6","e7","e8","e9","e10","e11","e12","e13","e14","e15","e16","e17","e18","e19"]}];
 const SAMPLE_MAP = new Map([...MICRO,...MONITOR].map(x=>[x.id,x]));
 const HISTORY_KEY='histospot_attempts_v2';
 const DRAFT_KEY='histospot_active_draft_v1';
-const VISUAL_DUPLICATE_GROUPS={m15:'transitional',m16:'transitional',m19:'goblet',m20:'goblet',m21:'serous',m22:'serous',m23:'mucous',m24:'mucous',m25:'mixed',m26:'mixed'};
+const VISUAL_DUPLICATE_GROUPS={m23:'transitional',m24:'transitional',m27:'goblet',m28:'goblet',m29:'serous',m30:'serous',m31:'mucous',m32:'mucous',m33:'mixed',m34:'mixed'};
 const ARABIC_NAMES={
  'Loose Connective Tissue':['نسيج ضام رخو'], 'Dense Irregular Connective Tissue':['نسيج ضام كثيف غير منتظم'],
  'Dense Regular Connective Tissue (Tendon)':['نسيج ضام كثيف منتظم','وتر'], 'Reticular Tissue':['نسيج ضام شبكي','نسيج شبكي'],
@@ -36,11 +29,30 @@ const ARABIC_NAMES={
  'Blood of Tylopoda (Camel)':['دم الجمال','دم الإبل'], 'Monocyte':['خلية وحيدة','مونوسيت','مونوسايت'], 'Lymphocyte':['خلية ليمفاوية','خلية لمفاوية'],
  'RBCs of Mammals':['كرات الدم الحمراء للثدييات','كريات الدم الحمراء للثدييات'], 'RBCs of Camels':['كرات الدم الحمراء للجمال','كريات الدم الحمراء للإبل'],
  'RBCs of Birds':['كرات الدم الحمراء للطيور','كريات الدم الحمراء للطيور'], 'RBCs of Amphibians':['كرات الدم الحمراء للبرمائيات'],
- 'Neutrophil':['خلية متعادلة','نيتروفيل'], 'Acidophil':['خلية حمضية','إيزينوفيل','ايوزينوفيل'], 'Basophil':['خلية قاعدية','بازوفيل']
+ 'Neutrophil':['خلية متعادلة','نيتروفيل'], 'Acidophil':['خلية حمضية','إيزينوفيل','ايوزينوفيل'], 'Basophil':['خلية قاعدية','بازوفيل'],
+ "Melanin Pigment (1)":["صبغة الميلانين 1", "حبيبات الميلانين"],
+ "Melanin Pigment (2)":["صبغة الميلانين 2"],
+ "Hemosiderin":["الهيموسيديرين", "صبغة الهيموسيديرين"],
+ "Glycogen":["الجليكوجين"],
+ "Glycogen Inclusion":["تجمع الجليكوجين", "مشتملات الجليكوجين"],
+ "Nucleus":["النواة"],
+ "Mitochondria (1)":["الميتوكوندريا 1", "ميتوكندريا"],
+ "Mitochondria (2)":["الميتوكوندريا 2"],
+ "Rough Endoplasmic Reticulum (1)":["الشبكة الإندوبلازمية الخشنة 1"],
+ "Rough Endoplasmic Reticulum (2)":["الشبكة الإندوبلازمية الخشنة 2"],
+ "Smooth Endoplasmic Reticulum":["الشبكة الإندوبلازمية الملساء"],
+ "Attached Ribosomes":["الريبوسومات المرتبطة"],
+ "Free Ribosomes":["الريبوسومات الحرة"],
+ "Golgi Apparatus":["جهاز جولجي"],
+ "Lysosomes":["الجسيمات الحالّة", "الليسوسومات"],
+ "Centriole":["الجسم المركزي", "المريكز"],
+ "Cilia (1)":["الأهداب 1"],
+ "Cilia (2)":["الأهداب 2"],
+ "Microtubules":["الأنابيب الدقيقة"]
 };
 const ARABIC_LABELS={ 'Collagen fibers':['ألياف الكولاجين','ألياف كولاجينية'], 'Nuclei of fibroblasts (tendon cells)':['أنوية الخلايا الليفية','أنوية خلايا الوتر'], 'Interlobular connective tissue septum':['حاجز نسيج ضام بين الفصيصات','حاجز بين الفصيصات'], 'Chondrocytes':['الخلايا الغضروفية'], 'Trabeculae':['ترابيق العظم','الترابيق'], 'Endomysium':['الإندوميسيوم','غمد الليف العضلي'], 'Intercalated disc':['القرص المقحم','الأقراص المقحمة'], 'Spindle-shaped muscle fiber':['ليفة عضلية مغزلية','شكل مغزلي'], 'Peri-tendineum':['غمد الوتر','الغمد الخارجي للوتر'], 'Intertendineum':['الحواجز بين حزم الوتر','نسيج ضام بين حزم الوتر'], 'Muscle fibers':['الألياف العضلية'], 'Nucleus of muscle fiber':['نواة الليفة العضلية'], 'Goblet cell':['خلية كأسية','الخلايا الكأسية'], 'Basement membrane':['الغشاء القاعدي'] };
 let currentTest=null, stations=[], answers={}, stationIndex=0, secLeft=25, timerId=null, paused=false, examFinished=false, lastResult=null;
-const LABEL_TASKS={
+const ANNOTATED_LABEL_TASKS={
  'v1':[
   {prompt:'Identify the thick pink bundles forming the main fibrous component of loose connective tissue.',answer:'Collagen fibers',aliases:['collagen fiber','collagen fibres','collagen fibre','ألياف الكولاجين'],page:2},
   {prompt:'Identify the fine, dark fibers running between the thicker bundles.',answer:'Elastic fibers',aliases:['elastic fibre','elastic fibres','elastic fiber','الألياف المرنة'],page:2},
@@ -111,7 +123,28 @@ const LABEL_TASKS={
   {prompt:'Describe the cells and nuclei in the basal layer.',answer:'Columnar cells with oval basal nuclei',aliases:['oval nuclei in columnar cells in basal layer','basal columnar cells','خلايا عمودية ذات أنوية قاعدية بيضاوية'],page:62}
  ]
 };
-const LABEL_TASK_COUNT=Object.values(LABEL_TASKS).reduce((n,a)=>n+a.length,0);
+const LABEL_TASKS={
+ 'e1':[{prompt:"Identify the small electron-dense pigment granules visible in the cell.",answer:"Melanosomes",aliases:["melanosome", "melanin granules", "حبيبات الميلانين", "ميلانوسومات"],page:128}],
+ 'e2':[{prompt:"What is the dark pigment accumulated in these granules?",answer:"Melanin",aliases:["melanin pigment", "صبغة الميلانين", "الميلانين"],page:129}],
+ 'e3':[{prompt:"Name the iron-storage pigment granules shown in the cytoplasm.",answer:"Hemosiderin",aliases:["hemosiderin granules", "صبغة الهيموسيديرين", "هيموسيديرين"],page:130}],
+ 'e4':[{prompt:"What are the small electron-dense particles distributed in the cytoplasm?",answer:"Glycogen granules",aliases:["glycogen", "glycogen particles", "حبيبات الجليكوجين", "جليكوجين"],page:131}],
+ 'e5':[{prompt:"Name the stored carbohydrate forming the cytoplasmic inclusion.",answer:"Glycogen",aliases:["glycogen granules", "glycogen inclusion", "الجليكوجين"],page:132}],
+ 'e6':[{prompt:"Name the dense rounded body visible inside the nucleus.",answer:"Nucleolus",aliases:["nucleoli", "النوية"],page:133}],
+ 'e7':[{prompt:"What are the folds of the inner mitochondrial membrane called?",answer:"Cristae",aliases:["crista", "mitochondrial cristae", "الأعراف", "أعراف الميتوكوندريا"],page:134}],
+ 'e8':[{prompt:"What are the internal folds projecting from the mitochondrial inner membrane?",answer:"Cristae",aliases:["crista", "mitochondrial cristae", "الأعراف", "أعراف الميتوكوندريا"],page:135}],
+ 'e9':[{prompt:"Name the flattened membrane-bound compartments forming the rough endoplasmic reticulum.",answer:"Cisternae",aliases:["cisterna", "rough ER cisternae", "أكياس الشبكة الإندوبلازمية الخشنة", "الصهاريج"],page:136}],
+ 'e10':[{prompt:"Which particles are attached to the cytoplasmic surface of the rough ER?",answer:"Attached ribosomes",aliases:["ribosomes", "bound ribosomes", "الريبوسومات المرتبطة"],page:137}],
+ 'e11':[{prompt:"Name the membrane network that lacks attached ribosomes.",answer:"Smooth endoplasmic reticulum",aliases:["smooth ER", "الشبكة الإندوبلازمية الملساء"],page:138}],
+ 'e12':[{prompt:"What are the small dense particles attached to the ER membranes?",answer:"Attached ribosomes",aliases:["bound ribosomes", "ribosomes", "الريبوسومات المرتبطة"],page:139}],
+ 'e13':[{prompt:"What are the small particles dispersed freely in the cytoplasm called?",answer:"Free ribosomes",aliases:["free ribosome", "polyribosomes", "polysomes", "الريبوسومات الحرة"],page:140}],
+ 'e14':[{prompt:"Name the flattened stacks of membrane sacs forming the Golgi apparatus.",answer:"Golgi cisternae",aliases:["golgi cisterna", "golgi stacks", "أكياس جولجي", "صهاريج جولجي"],page:141}],
+ 'e15':[{prompt:"Name the membrane-bound digestive organelles visible in the cytoplasm.",answer:"Lysosomes",aliases:["lysosome", "الجسيمات الحالّة", "الليسوسومات"],page:142}],
+ 'e16':[{prompt:"What are the nine groups of three microtubules in a centriole called?",answer:"Microtubule triplets",aliases:["triplet microtubules", "ثلاثيات الأنابيب الدقيقة"],page:143}],
+ 'e17':[{prompt:"What is the microtubule-containing core of a cilium called?",answer:"Axoneme",aliases:["axonemal core", "الأكسونيم", "محور الهدب"],page:144}],
+ 'e18':[{prompt:"What is the central structural core of the cilium, typically showing a 9+2 arrangement?",answer:"Axoneme",aliases:["axonemal core", "9+2 axoneme", "الأكسونيم", "محور الهدب"],page:145}],
+ 'e19':[{prompt:"Name the hollow cytoskeletal elements shown in cross and longitudinal views.",answer:"Microtubules",aliases:["microtubule", "الأنابيب الدقيقة"],page:146}]
+};
+const LABEL_TASK_COUNT=Object.values(LABEL_TASKS).reduce((n,a)=>n+a.length,0)+Object.values(ANNOTATED_LABEL_TASKS).reduce((n,a)=>n+a.length,0);
 function makeMonitorStation(sample, includeLabel=false){
  const base={...sample,hasLabel:!!includeLabel,labelOnly:false,sampleId:sample.id,labelPrompt:'',label:'',labelAliases:[],labelPage:null,labelTaskId:null};
  if(!includeLabel)return base;
@@ -131,8 +164,12 @@ function coverageMicroscopeSamples(formIndex){
  return picked;
 }
 function buildDepartmentStations(microSamples){
- const monitorOrder=shuffle(MONITOR);
- const labelIds=new Set(shuffle(monitorOrder).slice(0,3).map(x=>x.id));
+ const electronPool=MONITOR.filter(x=>x.sourceType==='electron');
+ const slidePool=MONITOR.filter(x=>x.sourceType!=='electron');
+ const selectedElectrons=shuffle(electronPool).slice(0,3);
+ const selectedSlides=shuffle(slidePool).slice(0,7);
+ const monitorOrder=shuffle([...selectedSlides,...selectedElectrons]);
+ const labelIds=new Set(selectedElectrons.map(x=>x.id));
  const monitorStations=monitorOrder.map(x=>makeMonitorStation(x,labelIds.has(x.id)));
  return [...shuffle(microSamples),...monitorStations];
 }
@@ -151,8 +188,8 @@ const EXAM_PRESETS=[
  ...Array.from({length:5},(_,i)=>({id:`coverage${i+1}`,title:`نموذج ${String.fromCharCode(65+i)}`,tag:`FORM ${String.fromCharCode(65+i)}`,accent:i===4?'var(--gold)':'var(--blue)',description:'نموذج محاكاة كامل: 10 صور Microscope و10 صور Monitor، مع 3 أسئلة Label موزعة على 3 صور شاشة فقط.',count:'20 محطة · 3 Labels',type:'coverage',part:i}))
 ];
 const PRACTICE_PRESETS=[
- {id:'full',title:'جولة بنك العينات الكامل',tag:'STUDY MODE',accent:'var(--gold)',description:'راجع الصور الـ59 كلها في جلسة تدريب واحدة. هذا تدريب تغطية وليس محاكاة امتحان القسم.',count:'59 صورة'},
- {id:'labels',title:'معمل تدريب الـLabels',tag:'LABEL LAB',accent:'var(--violet)',description:`تدريب منفصل على جميع الـ${LABEL_TASK_COUNT} Label الموجودة في الصفحات المشروحة بالملف.`,count:`${LABEL_TASK_COUNT} Label`}
+ {id:'full',title:'جولة بنك العينات الكامل',tag:'STUDY MODE',accent:'var(--gold)',description:'راجع بنك الصور كاملًا: 50 Microscope و78 Monitor. هذا تدريب تغطية وليس محاكاة القسم.',count:'128 صورة'},
+ {id:'labels',title:'معمل تدريب الـLabels',tag:'LABEL LAB',accent:'var(--violet)',description:`تدريب منفصل على Labels صور المونيتور، مع مراجعة إضافية للصور المشروحة.`,count:`${LABEL_TASK_COUNT} Label`}
 ];
 
 
@@ -200,7 +237,10 @@ function renderHome(){
 function renderCoverage(el){
  const history=getHistory(),seen=new Set(history.flatMap(h=>h.seen||[])),seenLabels=new Set(history.flatMap(h=>h.seenLabels||[]));
  const groupsHtml=SAMPLE_GROUPS.map(g=>{const n=g.ids.filter(id=>seen.has(id)).length;const pct=Math.round(n/g.ids.length*100);return `<div class="coverage-row"><span class="name">${g.title}</span><div class="bar"><i style="width:${pct}%"></i></div><small>${n}/${g.ids.length}</small></div>`}).join('');
- const labelPct=Math.round(seenLabels.size/LABEL_TASK_COUNT*100);el.innerHTML=groupsHtml+`<div class="coverage-row"><span class="name">Monitor Labels</span><div class="bar"><i style="width:${labelPct}%"></i></div><small>${seenLabels.size}/${LABEL_TASK_COUNT}</small></div>`;
+ const monitorSeen=[...seenLabels].filter(id=>!String(id).startsWith('annotated-')).length;
+ const annotatedSeen=[...seenLabels].filter(id=>String(id).startsWith('annotated-')).length;
+ const monitorPct=Math.round(monitorSeen/19*100),annotatedPct=Math.round(annotatedSeen/49*100);
+ el.innerHTML=groupsHtml+`<div class="coverage-row"><span class="name">Monitor Labels</span><div class="bar"><i style="width:${monitorPct}%"></i></div><small>${monitorSeen}/19</small></div><div class="coverage-row"><span class="name">Annotated Label Review</span><div class="bar"><i style="width:${annotatedPct}%"></i></div><small>${annotatedSeen}/49</small></div>`;
 }
 function renderMiniHistory(el){const history=getHistory();if(!history.length){el.innerHTML='<div class="explain">لسه مفيش محاولات محفوظة. ابدأ أول امتحان عشان يظهر سجل أدائك هنا.</div>';return;}el.innerHTML=history.slice(0,5).map(h=>{const idPart=h.specTotal?`ID ${h.specCorrect}/${h.specTotal}<br>`:'';return `<div class="history-item"><span><b>${escapeHtml(h.title)}</b><br><small>${new Date(h.at).toLocaleString('ar-EG')}</small></span><b style="text-align:left">${idPart}<small>Labels ${h.labelCorrect}/${h.labelTotal}</small></b></div>`}).join('');}
 function buildTest(presetId,topicId){
@@ -214,14 +254,17 @@ function buildTest(presetId,topicId){
   test={id:'mock',title:'محاكاة عشوائية مطابقة للقسم',mode:'mock',stations:buildDepartmentStations(chooseUniqueMicroscopeSamples(10)),description:'10 Microscope + 10 Monitor + 3 Labels فقط'};
  }
  else if(presetId==='full'){
-  test={id:'full',title:'جولة بنك العينات الكامل',mode:'full',stations:[...shuffle(MICRO),...shuffle(MONITOR).map(x=>makeMonitorStation(x,false))],description:'تدريب تغطية للصور الـ59 · ليس محاكاة القسم'};
+  test={id:'full',title:'جولة بنك العينات الكامل',mode:'full',stations:[...shuffle(MICRO),...shuffle(MONITOR).map(x=>makeMonitorStation(x,false))],description:'تدريب تغطية للصور الـ128 · ليس محاكاة القسم'};
  }
  else if(presetId==='labels'){
   const tasks=[];
   for(const sample of MONITOR){
    (LABEL_TASKS[sample.id]||[]).forEach((task,i)=>tasks.push({...sample,id:`${sample.id}-label-${i+1}`,sampleId:sample.id,hasLabel:true,labelTaskId:`${sample.id}-l${i+1}`,labelPrompt:task.prompt,label:task.answer,labelAliases:task.aliases||[],labelPage:task.page||sample.page,labelOnly:true}));
   }
-  test={id:'labels',title:'معمل تدريب الـLabels',mode:'labels',stations:shuffle(tasks),description:`${tasks.length} Label tasks · تدريب منفصل وليس محاكاة القسم`};
+  for(const sample of ANNOTATED_LABEL_SAMPLES){
+   (ANNOTATED_LABEL_TASKS[sample.id]||[]).forEach((task,i)=>tasks.push({...sample,id:`annotated-${sample.id}-label-${i+1}`,sampleId:sample.id,hasLabel:true,labelTaskId:`annotated-${sample.id}-l${i+1}`,labelPrompt:task.prompt,label:task.answer,labelAliases:task.aliases||[],labelPage:task.page||sample.page,labelOnly:true}));
+  }
+  test={id:'labels',title:'معمل تدريب الـLabels',mode:'labels',stations:shuffle(tasks),description:`${tasks.length} Label tasks · تشمل صور المونيتور ومراجعة الـLabels المشروحة`};
  }
  else if(presetId.startsWith('coverage')){
   const i=Number(presetId.replace('coverage',''))-1;
@@ -341,7 +384,7 @@ function updateManual(id,field,decision){if(!answers[id])return;const key=field=
 function syncLatestAttempt(){if(!lastResult)return;const h=getHistory();if(!h.length)return;h[0].specCorrect=lastResult.idCorrect;h[0].labelCorrect=lastResult.labelCorrect;h[0].pending=lastResult.idPending+lastResult.labelPending;h[0].earned=lastResult.idCorrect+lastResult.labelCorrect;saveHistory(h);}
 function toCsv(){if(!lastResult)return;const rows=[['Station','Type','Expected specimen','Your specimen answer','Specimen status','Expected label','Your label answer','Label status','Source page']];lastResult.entries.forEach((x,i)=>rows.push([i+1,x.s.type,x.s.name,x.a.specimen,statusText(x.id),x.s.label||'',x.a.label||'',x.label?statusText(x.label):'',x.s.page]));const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='histospot-result.csv';a.click();URL.revokeObjectURL(url);}
 
-function renderBank(){const filter=$('bankFilter').value||'all',query=norm($('bankSearch').value||'');let samples=[...MICRO,...MONITOR];if(filter==='microscope'||filter==='monitor')samples=samples.filter(x=>x.type===filter);else if(filter!=='all')samples=samples.filter(x=>SAMPLE_GROUPS.find(g=>g.id===filter)?.ids.includes(x.id));if(query)samples=samples.filter(s=>norm(s.name).includes(query)||norm((s.aliases||[]).join(' ')).includes(query)||norm((ARABIC_NAMES[s.name]||[]).join(' ')).includes(query));$('bankCount').textContent=`${samples.length} SPECIMENS`;$('bankGrid').innerHTML=samples.map(s=>{const tasks=LABEL_TASKS[s.id]||[];const labelDetails=s.type==='monitor'?`<details style="margin-top:7px"><summary style="font-size:11px;color:var(--gold);cursor:pointer">مراجعة أسئلة الـLabels (${tasks.length})</summary><div class="explain">${tasks.map((t,i)=>`<p><b>${i+1}. ${escapeHtml(t.prompt)}</b><br>الإجابة: ${escapeHtml(t.answer)} · صفحة ${t.page}</p>`).join('')}</div></details>`:'';return `<article class="card bank-item"><img src="${s.img}" alt="" loading="lazy" decoding="async"><div class="bank-copy"><b>${escapeHtml(s.name)}</b><small>${s.type==='microscope'?'Microscope':'Monitor + Label'} · PDF page ${s.page}</small>${labelDetails}</div></article>`}).join('')||'<p class="explain">لا توجد نتائج مطابقة.</p>';$('archiveCount').textContent=`${EXTRA_SOURCE_IMAGES.length} صور`;$('extraArchiveGrid').innerHTML=EXTRA_SOURCE_IMAGES.map(x=>`<button class="archive-item" data-archive-id="${x.id}" aria-label="فتح صورة من صفحة ${x.page}"><img src="${x.img}" alt="" loading="lazy" decoding="async"><span>صفحة المصدر ${x.page}</span><small>مرجع غير معنّون · غير مصنف</small></button>`).join('');}
+function renderBank(){const filter=$('bankFilter').value||'all',query=norm($('bankSearch').value||'');let samples=[...MICRO,...MONITOR];if(filter==='microscope'||filter==='monitor')samples=samples.filter(x=>x.type===filter);else if(filter!=='all')samples=samples.filter(x=>SAMPLE_GROUPS.find(g=>g.id===filter)?.ids.includes(x.id));if(query)samples=samples.filter(s=>norm(s.name).includes(query)||norm((s.aliases||[]).join(' ')).includes(query)||norm((ARABIC_NAMES[s.name]||[]).join(' ')).includes(query));$('bankCount').textContent=`${samples.length} SPECIMENS`;$('bankGrid').innerHTML=samples.map(s=>{const tasks=LABEL_TASKS[s.id]||[];const labelDetails=s.type==='monitor'?`<details style="margin-top:7px"><summary style="font-size:11px;color:var(--gold);cursor:pointer">مراجعة سؤال الـLabel</summary><div class="explain">${tasks.map((t,i)=>`<p><b>${i+1}. ${escapeHtml(t.prompt)}</b><br>الإجابة: ${escapeHtml(t.answer)} · صفحة ${t.page}</p>`).join('')}</div></details>`:'';return `<article class="card bank-item"><img src="${s.img}" alt="" loading="lazy" decoding="async"><div class="bank-copy"><b>${escapeHtml(s.name)}</b><small>${s.type==='microscope'?'Microscope':(s.sourceType==='electron'?'Monitor · Electron micrograph':(s.sourceType==='paired-slide'?'Monitor · paired slide':'Monitor · additional slide'))} · PDF page ${s.page}</small>${labelDetails}</div></article>`}).join('')||'<p class="explain">لا توجد نتائج مطابقة.</p>';}
 function renderHistory(){renderCoverage($('historyCoverage'));renderMiniHistory($('fullHistory'));}
 function resetHome(){clearInterval(timerId);view('home');}
 
@@ -359,10 +402,6 @@ $('reviewList').addEventListener('click',e=>{const b=e.target.closest('button');
 $('retrySame').addEventListener('click',()=>{const prev=currentTest;startTest(prev.id.startsWith('topic-')?null:prev.id,prev.id.startsWith('topic-')?prev.id.replace('topic-',''):null);});
 $('homeFromResult').addEventListener('click',resetHome);$('downloadCsv').addEventListener('click',toCsv);
 $('bankSearch').addEventListener('input',renderBank);$('bankFilter').addEventListener('change',renderBank);
-$('extraArchiveGrid').addEventListener('click',e=>{const b=e.target.closest('[data-archive-id]');if(!b)return;const item=EXTRA_SOURCE_IMAGES.find(x=>x.id===b.dataset.archiveId);if(!item)return;$('archiveFull').src=item.img;$('archiveCaption').textContent=`صورة مرجعية غير معنونة · صفحة ${item.page} من ملف المصدر · لم تُدرج في بنك الإجابات أو نماذج الامتحان.`;$('archiveModal').classList.remove('hide');});
-$('archiveClose').addEventListener('click',()=>{$('archiveModal').classList.add('hide');$('archiveFull').src='';});
-$('archiveModal').addEventListener('click',e=>{if(e.target.id==='archiveModal'){$('archiveModal').classList.add('hide');$('archiveFull').src='';}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('archiveModal').classList.contains('hide')){$('archiveModal').classList.add('hide');$('archiveFull').src='';}});
 $('clearHistory').addEventListener('click',()=>{if(confirm('هل تريد مسح سجل المحاولات والتغطية المحفوظة على هذا الجهاز؟')){saveHistory([]);renderHistory();}});
 $('resumeDraftBtn').addEventListener('click',resumeDraft);
 $('discardDraftBtn').addEventListener('click',()=>{if(confirm('حذف الجلسة غير المكتملة؟'))clearDraft();});

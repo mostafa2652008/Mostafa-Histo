@@ -98,7 +98,7 @@
   <div class="card panel"><h3>تغطية بنك العينات</h3><div id="coverageChart"></div><p class="explain">يُحسب التقدم من العينات والـLabels التي ظهرت لك في محاولاتك المحفوظة على هذا الجهاز.</p></div>
   <div class="card panel"><h3>آخر المحاولات</h3><div class="history-list" id="homeHistory"></div><p class="explain">نتائجك محفوظة محليًا على جهازك، ولا يتم إرسالها إلى أي خادم.</p></div>
  </div>
- <div class="source-note"><b>حدود المصدر:</b> بنك العينات مبني على الصور المعنونة والـLabels الواضحة في ملفك. توجد 5 أزواج من الصور المتطابقة حرفيًا في ملف المصدر تحت عينات (1) و(2)، لذلك نحتفظ بالمسميات الأصلية لكن نفصل النسخ المتطابقة داخل نماذج الامتحان قدر الإمكان. أسئلة الـLabel تظهر حاليًا كنص واضح بجوار صورة الـMonitor، وليست أسهمًا مرسومة فوقها؛ لاختلاف مواضع الأسهم في صفحات الشرح عن صور العرض النظيفة. زمن المحطة الافتراضي 25 ثانية قابل للتعديل، وليس زمنًا رسميًا مؤكدًا. الصفحات 128–146 محفوظة في أرشيف الصور المرجعي داخل بنك العينات، لكنها مستبعدة من الامتحانات والتصحيح حتى تتأكد أسماؤها من القسم.</div>
+ <div class="source-note"><b>نطاق المصدر:</b> يحتوي البنك على 50 صورة Microscope و78 صورة Monitor: خمسون صورة شاشة مرتبطة بعينات الميكروسكوب، وتسع صور شاشة إضافية من أجزاء أخرى في الملف، و19 صورة إلكترونية للتراكيب فائقة الدقة من الصفحات 128–146. كل نموذج يحتوي على 10 محطات Microscope و10 محطات Monitor؛ وتُختار 3 صور إلكترونية مختلفة لأسئلة الـLabel، بينما تبقى سبع محطات Monitor للتعرّف على العينة. صور الشرح ذات الأسهم محفوظة في معمل الـLabels الإضافي ولا تدخل بنك الامتحان. زمن المحطة الافتراضي 25 ثانية قابل للتعديل وليس زمنًا رسميًا مؤكدًا.</div>
 </section>
 
 <section id="examView" class="view">
@@ -121,12 +121,9 @@
 </section>
 
 <section id="bankView" class="view">
- <div class="section-head"><div><div class="section-kicker">SPECIMEN LIBRARY</div><h2 class="section-title">بنك العينات</h2><p>راجع صور العينات وأسماءها ومرجع الصفحة داخل الملف.</p></div><span class="pill" id="bankCount">59 SPECIMENS</span></div>
- <div class="bank-toolbar"><input id="bankSearch" type="search" placeholder="ابحث باسم العينة…"><select id="bankFilter"><option value="all">كل العينات</option><option value="microscope">Microscope</option><option value="monitor">Monitor + Labels</option><option value="connective">Connective tissue & cartilage</option><option value="boneMuscle">Bone & muscle</option><option value="epithelium">Epithelium</option><option value="glands">Glands & organs</option><option value="nervous">Nervous tissue</option><option value="blood">Vessels & blood</option></select></div>
+ <div class="section-head"><div><div class="section-kicker">SPECIMEN LIBRARY</div><h2 class="section-title">بنك العينات</h2><p>راجع صور العينات وأسماءها ومرجع الصفحة داخل الملف.</p></div><span class="pill" id="bankCount">128 SPECIMENS</span></div>
+ <div class="bank-toolbar"><input id="bankSearch" type="search" placeholder="ابحث باسم العينة…"><select id="bankFilter"><option value="all">كل العينات</option><option value="microscope">Microscope</option><option value="monitor">Monitor · Electron micrographs</option><option value="cellComponents">Cell components & ultrastructure</option><option value="connective">Connective tissue & cartilage</option><option value="boneMuscle">Bone & muscle</option><option value="epithelium">Epithelium</option><option value="glands">Glands & organs</option><option value="nervous">Nervous tissue</option><option value="blood">Vessels & blood</option></select></div>
  <div class="bank-grid" id="bankGrid"></div>
- <div class="section-head archive-head"><div><div class="section-kicker">SOURCE IMAGE ARCHIVE</div><h2 class="section-title">صور مرجعية إضافية من الملف</h2><p>19 صفحة مصوّرة بلا عنوان أو اسم عينة واضح في المصدر؛ متاحة للمراجعة فقط ولا تدخل الامتحانات أو التصحيح التلقائي.</p></div><span class="pill" id="archiveCount">19 صور</span></div>
- <div class="archive-grid" id="extraArchiveGrid"></div>
- <div class="archive-modal hide" id="archiveModal" role="dialog" aria-modal="true" aria-label="صورة مرجعية من المصدر"><button class="secondary archive-close" id="archiveClose">إغلاق ✕</button><img id="archiveFull" alt="صورة مرجعية إضافية من ملف المصدر"><p id="archiveCaption"></p></div>
 </section>
 
 <section id="historyView" class="view">
@@ -134,7 +131,7 @@
  <div class="grid-two"><div class="card panel"><h3>ملخص التقدم</h3><div id="historyCoverage"></div></div><div class="card panel"><h3>المحاولات السابقة</h3><div class="history-list" id="fullHistory"></div></div></div>
 </section>
 
-<footer class="footer"><span><strong>HISTOSPOT</strong> · VETERINARY PRACTICAL SERIES</span><span class="independent">مشروع طلابي مستقل وغير تابع رسميًا للكلية أو الجامعة.</span><span>Built for focused learning · v1.4</span></footer>
+<footer class="footer"><span><strong>HISTOSPOT</strong> · VETERINARY PRACTICAL SERIES</span><span class="independent">مشروع طلابي مستقل وغير تابع رسميًا للكلية أو الجامعة.</span><span>Built for focused learning · v1.6</span></footer>
 </div>
 <script src="data.js"></script>
 <script src="app.js"></script>

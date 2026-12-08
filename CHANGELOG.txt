@@ -1,16 +1,7 @@
-HISTOSPOT CHANGELOG
-===================
-
-Version 1.4 — 8 December 2026
-- Added 19 source images from PDF pages 128–146 to a reference-only gallery. They remain outside graded question banks because the PDF provides no specimen names or labels for them.
-- Changed the identity descriptor to STUDENT PROJECT · CAIRO and clarified independent student-project status.
-- Changed the mock badge from OFFICIAL FORMAT to DEPARTMENT FORMAT.
-- Preserved the handwritten source wording “Non-sulphated AGs” while accepting “GAGs” as an accepted scientific spelling/expansion.
-- Removed an overly broad Arabic Monocyte alias that could confuse it with other mononuclear cells.
-- Updated the asset manifest and service-worker cache to v1.4.
-- Re-tested the six mock forms, 100 randomized mocks, 49-sample coverage, 49 Label tasks, standalone image loading, archive modal, and narrow mobile layouts.
-
-Version 1.3 — 8 December 2026
-- Cleaned selected specimen images to remove visible slide titles/annotation text.
-- Added two tendon Labels and two skeletal-muscle Labels.
-- Added duplicate-aware mock generation, flexible grading, manual answer review, history export/import, resume support, and PWA scaffolding.
+HistoSpot v1.6
+- Rebuilt microscope bank from 50 actual microscope-view pages in the source PDF.
+- Added the matching 50 monitor/display slide images as a separate bank.
+- Added 9 additional monitor/display images found elsewhere in the PDF.
+- Retained 19 electron-micrograph/ultrastructure images as Monitor items.
+- Mock exams remain 20 stations: 10 Microscope + 10 Monitor; exactly 3 Label questions on 3 distinct electron-monitor stations.
+- Added SOURCE_IMAGE_AUDIT.json with exact PDF page mapping.
